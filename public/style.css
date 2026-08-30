@@ -1,0 +1,96 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffe0e9, #fff5f7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    padding: 20px;
+}
+
+.card {
+    max-width: 500px;
+    margin: auto;
+    background: white;
+    padding: 50px 30px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.heart {
+    font-size: 60px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: #e91e63;
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.message {
+    color: #555;
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+h2 {
+    color: #333;
+    font-size: 22px;
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+button {
+    border: none;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#yesBtn {
+    background: #e91e63;
+    color: white;
+}
+
+#noBtn {
+    background: #eee;
+    color: #444;
+}
+
+@media (max-width: 500px) {
+    .card {
+        padding: 40px 20px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
+}

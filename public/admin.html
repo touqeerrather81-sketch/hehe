@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Date Invitation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff5f7;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .box {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,.12);
+        }
+
+        h1 {
+            color: #e91e63;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #ffe0e9;
+        }
+
+        .empty {
+            margin-top: 25px;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>💕 Date Invitation Responses</h1>
+
+    <table id="responsesTable">
+        <thead>
+            <tr>
+                <th>Response</th>
+                <th>Date</th>
+                <th>Time</th>
+            </tr>
+        </thead>
+
+        <tbody id="responsesBody"></tbody>
+    </table>
+
+    <p id="emptyMessage" class="empty">
+        Loading responses...
+    </p>
+</div>
+
+<script>
+    async function loadResponses() {
+        try {
+            const response = await fetch("/api/responses");
+            const data = await response.json();
+
+            const body = document.getElementById("responsesBody");
+            const emptyMessage = document.getElementById("emptyMessage");
+
+            body.innerHTML = "";
+
+            if (!data.success || data.responses.length === 0) {
+                emptyMessage.textContent = "No responses yet ❤️";
+                return;
+            }
+
+            emptyMessage.style.display = "none";
+
+            data.responses.forEach(item => {
+                const row = document.createElement("tr");
+
+                const responseCell = document.createElement("td");
+                responseCell.textContent =
+                    item.response === "yes" ? "YES ❤️" : item.response;
+
+                const dateCell = document.createElement("td");
+                dateCell.textContent = item.selected_date || "-";
+
+                const timeCell = document.createElement("td");
+                timeCell.textContent =
+                    new Date(item.timestamp).toLocaleString("en-IN");
+
+                row.appendChild(responseCell);
+                row.appendChild(dateCell);
+                row.appendChild(timeCell);
+
+                body.appendChild(row);
+            });
+
+        } catch (error) {
+            console.error(error);
+            document.getElementById("emptyMessage").textContent =
+                "Unable to load responses.";
+        }
+    }
+
+    loadResponses();
+</script>
+
+</body>
+</html>
